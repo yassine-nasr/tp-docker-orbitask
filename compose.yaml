@@ -1,0 +1,27 @@
+services:
+  production:            # Orbitask 2, le site public
+    image: orbitask:2.0.0
+    ports:
+      - "8080:80"
+
+  lumen:                 # la version installée chez la Banque Lumen
+    image: orbitask:1.3.0
+    ports:
+      - "8081:80"
+
+  dev:                   # pour travailler : le dossier monté, sans build
+    image: nginx:alpine
+    ports:
+      - "8082:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+
+  # BONUS : construit l'image lui-même à partir du Dockerfile
+  # (à retirer pour la capture "3 conteneurs" de l'étape 5.3)
+  local:
+    build:
+      context: .
+      args:
+        VERSION: local
+    ports:
+      - "8083:80"
